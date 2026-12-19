@@ -1,0 +1,57 @@
+{
+  "aciklama": "Tüm SDK'ların webhook doğrulaması bu vektörle test edilir. packages/core signWebhook ile üretildi; elle düzenlemeyin.",
+  "secret": "whsec_aWxldG9wcy1vcnRhay10ZXN0LXZla3RvcnUtc2lycmktMzJi",
+  "now_unix": 1797501600,
+  "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-17T10:00:00.000Z\",\"data\":{\"email_id\":\"0b6f2c1e-3a4d-4e5f-8a9b-1c2d3e4f5a6b\",\"to\":[\"ayşe@örnek.com.tr\"],\"subject\":\"Siparişiniz yolda\"}}",
+  "valid": [
+    {
+      "headers": {
+        "webhook-id": "msg_ortak_1",
+        "webhook-timestamp": "1797501600",
+        "webhook-signature": "v1,rfFo1m/BbRzzo/SehbjdHy1Fagj/QISEpGR+SnPTTMk="
+      }
+    },
+    {
+      "headers": {
+        "webhook-id": "msg_ortak_2",
+        "webhook-timestamp": "1797501600",
+        "webhook-signature": "v1,dyk0xZHC686Fd1Wh1/1fOs/wPNxTBkhAwKjyr+u4ghA= v1,hd/ZEfFOA0xkUInV+QlV1IQAEBdLuqul+Se4U/vgsEQ="
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "neden": "imza_yanlis",
+      "headers": {
+        "webhook-id": "msg_ortak_1",
+        "webhook-timestamp": "1797501600",
+        "webhook-signature": "v1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      }
+    },
+    {
+      "neden": "govde_degismis",
+      "headers": {
+        "webhook-id": "msg_ortak_1",
+        "webhook-timestamp": "1797501600",
+        "webhook-signature": "v1,rfFo1m/BbRzzo/SehbjdHy1Fagj/QISEpGR+SnPTTMk="
+      },
+      "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-17T10:00:00.000Z\",\"data\":{\"email_id\":\"0b6f2c1e-3a4d-4e5f-8a9b-1c2d3e4f5a6b\",\"to\":[\"ayşe@örnek.com.tr\"],\"subject\":\"Siparişiniz yolda \"}}"
+    },
+    {
+      "neden": "zaman_asimi",
+      "headers": {
+        "webhook-id": "msg_ortak_1",
+        "webhook-timestamp": "1797501600",
+        "webhook-signature": "v1,rfFo1m/BbRzzo/SehbjdHy1Fagj/QISEpGR+SnPTTMk="
+      },
+      "now_unix": 1797501901
+    },
+    {
+      "neden": "baslik_eksik",
+      "headers": {
+        "webhook-id": "msg_ortak_1",
+        "webhook-timestamp": "1797501600"
+      }
+    }
+  ]
+}
